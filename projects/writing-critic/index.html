@@ -13,15 +13,15 @@
 /* Tool-specific styles */
 .scorer{background:var(--sheet);border:1px solid var(--rule);padding:24px;margin:24px 0}
 .scorer textarea{width:100%;min-height:180px;padding:14px 16px;font-family:var(--body);font-size:.95rem;line-height:1.6;border:1px solid var(--rule);background:var(--paper);color:var(--ink);resize:vertical}
-.scorer textarea:focus{outline:2px solid var(--marigold);outline-offset:1px;border-color:transparent}
+.scorer label{display:block;margin-bottom:8px}
+.scorer textarea:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-color:transparent}
 .scorer textarea::placeholder{color:var(--muted)}
 .scorer-actions{display:flex;align-items:center;gap:14px;margin-top:14px}
 .btn{font-family:var(--mono);font-size:.82rem;letter-spacing:.08em;padding:10px 24px;border:none;cursor:pointer;text-transform:uppercase;transition:background .15s}
-.btn-primary{background:var(--teal);color:#fff}
-.btn-primary:hover{opacity:.88}
-.btn-primary:focus-visible{outline:2px solid var(--marigold);outline-offset:3px}
+.btn-primary{background:var(--teal);color:var(--paper)}
+@media (hover:hover){.btn-primary:hover{opacity:.88}}
 .btn-secondary{background:transparent;color:var(--muted);border:1px solid var(--rule);padding:9px 20px}
-.btn-secondary:hover{border-color:var(--muted)}
+@media (hover:hover){.btn-secondary:hover{border-color:var(--muted)}}
 .char-count{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-left:auto}
 
 /* Results */
@@ -33,13 +33,14 @@
 .overall-stats{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-top:10px}
 .grade-a{color:var(--teal)}
 .grade-b{color:var(--teal)}
-.grade-c{color:var(--marigold)}
-.grade-d{color:var(--marigold)}
-.grade-f{color:#C44}
+.grade-c{background:var(--mark-bg);color:var(--ink)}
+.grade-f{background:var(--ink);color:var(--paper)}
+.overall-grade.grade-c,.overall-grade.grade-f{display:inline-block;padding:.08em .3em}
 
 .check-card{border:1px solid var(--rule);background:var(--paper);margin-bottom:12px}
-.check-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;cursor:pointer;user-select:none}
-.check-header:hover{background:var(--sheet)}
+.check-header{display:flex;width:100%;justify-content:space-between;align-items:center;padding:14px 16px;cursor:pointer;border:0;background:none;color:inherit;font:inherit;text-align:start}
+@media (hover:hover){.check-header:hover{background:var(--sheet)}}
+.check-header:focus-visible{outline-offset:-2px}
 .check-name{font-family:var(--body);font-weight:600;font-size:.95rem}
 .check-grade{font-family:var(--display);font-size:1.3rem;width:2rem;text-align:center}
 .check-body{padding:0 16px 16px;display:none}
@@ -73,13 +74,14 @@
   <!-- Scorer -->
   <h2>Try it</h2>
   <div class="scorer">
-    <textarea id="input" placeholder="Paste an executive document, memo, strategy brief, or proposal here..."></textarea>
+    <label class="label" for="input">Your text</label>
+    <textarea id="input" name="text" placeholder="Paste an executive document, memo, strategy brief, or proposal here…"></textarea>
     <div class="scorer-actions">
-      <button class="btn btn-primary" id="score-btn" onclick="runScore()">Score</button>
-      <button class="btn btn-secondary" id="clear-btn" onclick="clearAll()">Clear</button>
+      <button type="button" class="btn btn-primary" id="score-btn" onclick="runScore()">Score</button>
+      <button type="button" class="btn btn-secondary" id="clear-btn" onclick="clearAll()">Clear</button>
       <span class="char-count" id="char-count">0 words</span>
     </div>
-    <div class="results" id="results"></div>
+    <div class="results" id="results" tabindex="-1" aria-label="Score results"></div>
   </div>
 
   <!-- Explanatory sections -->
@@ -355,10 +357,10 @@ function renderResults(r) {
   r.checks.forEach((check, idx) => {
     const hasFindings = check.findings && check.findings.length > 0;
     html += `<div class="check-card${hasFindings ? "" : ""}" data-idx="${idx}">
-      <div class="check-header" onclick="toggleCheck(this)">
+      <button type="button" class="check-header" aria-expanded="false" onclick="toggleCheck(this)">
         <span class="check-name">${esc(check.name)}</span>
         <span class="check-grade ${gradeClass(check.grade)}">${check.grade}</span>
-      </div>
+      </button>
       <div class="check-body">`;
 
     // Metrics row
@@ -387,7 +389,7 @@ function renderResults(r) {
         }
       });
       if (check.findings.length > 5) {
-        html += `<div class="finding-note">...and ${check.findings.length - 5} more findings</div>`;
+        html += `<div class="finding-note">…and ${check.findings.length - 5} more findings</div>`;
       }
     }
 
@@ -398,7 +400,7 @@ function renderResults(r) {
 }
 
 function toggleCheck(el) {
-  el.parentElement.classList.toggle("open");
+  el.setAttribute("aria-expanded", el.parentElement.classList.toggle("open"));
 }
 
 function runScore() {
@@ -408,7 +410,9 @@ function runScore() {
   const container = document.getElementById("results");
   container.innerHTML = renderResults(result);
   container.classList.add("show");
-  container.scrollIntoView({ behavior: "smooth", block: "start" });
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  container.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+  container.focus({ preventScroll: true });
 }
 
 function clearAll() {

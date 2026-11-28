@@ -37,6 +37,13 @@ health tech and AI. Every change goes public as soon as it is pushed.
 - Voice: first person, plain words, short sentences. Lead with the
   decision or result, then how.
 
+## Interface skills
+
+`.claude/skills/` holds Jakub Krehel's MIT-licensed interface skills
+(see its README). Use `better-interface` to review a page before a visual
+change ships, and follow the domain skills for focus, contrast, type and
+motion. They don't override the rules above.
+
 ## Check a change before you push
 
 ```

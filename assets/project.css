@@ -20,13 +20,14 @@
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.05rem;line-height:1.7;-webkit-font-smoothing:antialiased}
 .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:clamp(16px,4vw,32px)}
 a{color:var(--teal);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--marigold);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.band :focus-visible{outline-color:var(--marigold)}
 h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;line-height:1.2}
 .label{font-family:var(--mono);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
 .band{background:var(--indigo);color:var(--on-indigo)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px;border-bottom:1px solid rgba(237,235,227,.16)}
 .top a{font-family:var(--mono);font-size:.78rem;color:var(--on-indigo-muted);text-decoration:none;letter-spacing:.08em}
-.top a:hover{color:var(--marigold)}
+@media (hover:hover){.top a:hover{color:var(--marigold)}}
 .head{padding-block:48px 44px}
 .head .label{color:var(--marigold)}
 .head h1{font-size:clamp(2rem,5vw,3.1rem);margin:14px 0 16px}
@@ -48,7 +49,7 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vert
 th{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400}
 tr:last-child td{border-bottom:0}
 td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.pill{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;padding:2px 8px;border:1px solid var(--rule);white-space:nowrap}
+.pill{display:inline-block;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;padding:2px 8px;border:1px solid var(--rule);white-space:nowrap}
 .pill.yes{background:var(--teal-soft);border-color:transparent;color:var(--teal)}
 .pill.hyp{background:var(--mark-bg);border-color:transparent;color:var(--ink)}
 .options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
