@@ -2,6 +2,7 @@
 
 ## November 2026
 
+- Each teardown now has its own styled page (for example `abridge/`), so links no longer open raw Markdown. The `.md` files stay as the source text
 - Added a sixth teardown, Abridge: the first health care product in the set, built from public studies and sources listed in the file
 
 ## October 2026

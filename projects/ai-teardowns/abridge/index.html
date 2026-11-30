@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abridge teardown | Atif Osmani</title>
+<meta name="description" content="Ambient AI that listens to a patient visit, drafts the clinical note, and links each sentence back to the moment in the conversation it came from.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/project.css">
+</head>
+<body>
+<div class="band">
+  <div class="wrap">
+    <div class="top"><a href="../../../">&#8592; Atif Osmani</a><a href="../">All teardowns</a></div>
+    <header class="head">
+      <span class="label">Teardown &middot; Health AI</span>
+      <h1>Abridge</h1>
+      <p>Ambient AI that listens to a patient visit, drafts the clinical note, and links each sentence back to the moment in the conversation it came from.</p>
+      <div class="meta"><span>Written November 2026 from public sources, listed at the end. Independent work, not affiliated with any employer.</span></div>
+    </header>
+  </div>
+</div>
+
+<main class="wrap">
+<div class="tldr"><p><b>Thesis:</b> Abridge sells seats, but it keeps customers on frequency. Most clinicians don't use an AI scribe often enough to feel the benefit, and Epic now offers a built-in option that is "good enough" and already in the chart.</p></div>
+<h2>Metrics tree</h2>
+<pre><code>Primary metric
+└── Contracted annual recurring revenue
+    ├── Health systems under contract (300+ live, June 2026, per Fortune)
+    ├── Licensed clinicians per system
+    └── Renewal and expansion at each system
+        ├── Clinicians who record most of their visits   &lt;- the metric that matters
+        ├── Note time saved per clinician (minutes per day)
+        └── Products beyond the note (coding, revenue cycle)
+</code></pre>
+<p><strong>Secondary metric (the one that actually matters):</strong> the share of licensed clinicians who record at least half of their visits. A large study in JAMA (April 1, 2026; five hospitals, about 1,800 scribe users) found those clinicians saved about twice the EHR time and three times the documentation time of everyone else. Only 32% of users got there. On average, the savings were modest: about 16 minutes less documentation per day, and no change in after-hours EHR time.</p>
+<p><strong>Why this distinction matters:</strong> it makes the licensed seat count a vanity metric. A health system that pays for 1,000 seats and sees 320 heavy users will ask why it's paying for the other 680, especially once Epic's own tool is an option.</p>
+<h2>Hypothesized funnel</h2>
+<p>These are my hypotheses, stated so they can be tested. Only the regular-use figure comes from published data.</p>
+<ol>
+<li><strong>System signs:</strong> strong. Abridge has the brand, the Best in KLAS rating for revenue cycle, and large names like Kaiser Permanente and the VA.</li>
+<li><strong>Clinician gets a license:</strong> high, because rollout is top-down.</li>
+<li><strong>First recorded visit:</strong> I'd guess 70 to 85% of licensed clinicians try it within a month.</li>
+<li><strong>Regular use (half of visits or more):</strong> about 32%, per the JAMA study across five hospitals. This is the biggest drop.</li>
+<li><strong>Signs the note with light edits:</strong> unknown. No public study measures edit time, including the Kansas study of Abridge itself.</li>
+<li><strong>System renews and expands:</strong> depends on step 4 more than any other.</li>
+</ol>
+<h2>The one feature I would kill</h2>
+<p><strong>Checking the note outside the chart.</strong> Linked Evidence is Abridge's best trust feature: highlight a sentence and it shows, and plays, the part of the visit it came from. But Abridge's own help page describes doing this in its separate web editor. If a clinician has to leave the record to check a sentence, most won't, and the feature that builds trust goes unused. I'd move that check into the note inside the EHR and stop sending people to a second screen.</p>
+<p><strong>What would make me keep it:</strong> data showing most Linked Evidence use already happens inside the EHR, or that clinicians who use the web editor are the heaviest users.</p>
+<h2>The one feature I would build</h2>
+<p><strong>A frequency coach for light users.</strong></p>
+<p><strong>The user problem:</strong> most licensed clinicians use the scribe for a minority of visits, so they never feel the time saved and their system never sees the return.</p>
+<p><strong>The solution:</strong> each week, show a light user their own minutes saved on recorded visits against the visits they didn't record. Then offer to start recording by default for the visit types where they already use it.</p>
+<p><strong>Target metric:</strong> the share of licensed clinicians recording at least half of their visits, from a 32% baseline.</p>
+<p><strong>What would have to be true:</strong></p>
+<ul>
+<li>Light use comes from habit and friction, not distrust of the notes.</li>
+<li>Recording by default still respects each patient's consent.</li>
+</ul>
+<h2>What data would change my mind</h2>
+<ol>
+<li>
+<p><strong>If Abridge's own customers reach regular use well above 32%.</strong> Then the funnel problem belongs to other vendors, and the risk is Epic, not frequency.</p>
+</li>
+<li>
+<p><strong>If systems that turn on Epic's AI Charting keep renewing Abridge at the same rate.</strong> Then the built-in threat is overstated, and specialty depth is the moat.</p>
+</li>
+<li>
+<p><strong>If light users edit far more per note than heavy users.</strong> Then the problem is note quality, and I'd build for accuracy instead of habit.</p>
+</li>
+</ol>
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.news-medical.net/news/20260401/AI-scribes-modestly-reduce-clinician-documentation-time-and-EHR-use.aspx">JAMA study coverage, April 1, 2026</a>: five hospitals, about 1,800 users, 32% heavy use.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11843214/">University of Kansas study of Abridge, JAMIA Open, February 2025</a>: self-reported burnout and after-hours time; no edit or quality measures.</li>
+<li><a href="https://hitconsultant.net/2026/02/05/epic-releases-ai-charting-ambient-ai-market-implications/">Epic's AI Charting launch, HIT Consultant, February 5, 2026</a></li>
+<li><a href="https://support.abridge.com/hc/en-us/articles/30235128433811-Verify-a-Note-With-Linked-Evidence">Abridge help page on Linked Evidence</a></li>
+<li><a href="https://valueaddvc.com/blog/abridge-valuation-2026-5-3b-100m-arr-and-how-the-ai-scribe-beat-nuance-and-ambience">Funding, customers and the KLAS rating, summarized by Value Add VC</a>: a secondary source citing Fortune and Abridge releases.</li>
+</ul>
+</main>
+<div class="wrap"><div class="foot"><span>Atif Osmani &middot; independent work, not affiliated with any employer</span><a href="../">Back to teardowns</a></div></div>
+</body>
+</html>

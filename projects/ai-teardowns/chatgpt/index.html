@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatGPT teardown | Atif Osmani</title>
+<meta name="description" content="A general-purpose conversational AI that lets anyone ask questions, write text, analyze data, and generate code through a chat interface.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/project.css">
+</head>
+<body>
+<div class="band">
+  <div class="wrap">
+    <div class="top"><a href="../../../">&#8592; Atif Osmani</a><a href="../">All teardowns</a></div>
+    <header class="head">
+      <span class="label">Teardown</span>
+      <h1>ChatGPT</h1>
+      <p>A general-purpose conversational AI that lets anyone ask questions, write text, analyze data, and generate code through a chat interface.</p>
+    </header>
+  </div>
+</div>
+
+<main class="wrap">
+<h2>Metrics tree</h2>
+<pre><code>Primary metric
+└── Monthly active users (MAU)
+    ├── New user acquisition
+    │   ├── Organic sign-ups (word of mouth, search)
+    │   ├── Paid acquisition (partnerships, ads)
+    │   └── Viral loops (shared conversations, GPTs)
+    ├── Activation rate (% who complete a meaningful first session)
+    │   ├── Time to first query (&lt; 30 seconds target)
+    │   ├── First-session query count (&gt;= 3 signals value found)
+    │   └── First-session satisfaction (response rated helpful)
+    └── Retention (W1, W4, W12 cohort retention)
+        ├── Weekly query volume per active user
+        ├── Use case breadth (categories of queries per user)
+        ├── Paid conversion rate (free → Plus/Team)
+        └── Query success rate (user didn't rephrase or abandon)
+</code></pre>
+<p><strong>Why this tree matters:</strong> OpenAI reports MAU because it's large and growing. But MAU alone hides the question that determines the business: are people coming back? A product with 200M MAU and 15% W4 retention is a revolving door. The tree exposes that retention, not acquisition, is the metric that needs to move.</p>
+<h2>Hypothesized funnel</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Estimated conversion</th>
+<th>Where users drop and why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Awareness</strong></td>
+<td>Very high (90%+ of internet users in target markets have heard of it)</td>
+<td>Not a bottleneck. ChatGPT has near-universal awareness in its target demographics.</td>
+</tr>
+<tr>
+<td><strong>Sign-up</strong></td>
+<td>~60% of those who visit the landing page</td>
+<td>The sign-up wall is a real gate. Users who arrive from a shared conversation link and hit a login screen bounce. Google sign-in mitigates but doesn't eliminate this.</td>
+</tr>
+<tr>
+<td><strong>First query</strong></td>
+<td>~70% of sign-ups</td>
+<td><strong>This is the biggest drop.</strong> The empty prompt box is the product's original sin. New users face a blank text field and no structured guidance on what ChatGPT is good at. The suggested prompts are generic and don't match the user's actual context. ~30% of new sign-ups never submit a meaningful query.</td>
+</tr>
+<tr>
+<td><strong>First valuable session</strong></td>
+<td>~50% of first-query users</td>
+<td>The user asks something, gets a response, but doesn't experience the "aha" moment. Common failure: the first query is too vague ("tell me something interesting") and the response is generic. Or the first query is too specific and domain-expert, and the response is confidently wrong.</td>
+</tr>
+<tr>
+<td><strong>Habit formation (weekly use)</strong></td>
+<td>~25% of activated users</td>
+<td>This is where the funnel collapses. Users who had one good session don't come back because they don't have a mental model of when to use ChatGPT. It's not tied to a workflow. There's no trigger. The product waits passively for the user to remember it exists.</td>
+</tr>
+<tr>
+<td><strong>Paid conversion</strong></td>
+<td>~5-8% of weekly active users</td>
+<td>Plus conversion is gated on power use. Users who hit rate limits or want GPT-4 access convert. But the free tier is generous enough that most weekly users never feel the constraint.</td>
+</tr>
+<tr>
+<td><strong>Retention (W12)</strong></td>
+<td>~15-20% of paid users churn per quarter</td>
+<td>Paid users churn when a new model release doesn't noticeably improve their use case, or when a competitor (Claude, Gemini) offers comparable quality for less friction.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The core problem:</strong> ChatGPT acquires users effortlessly but retains them poorly. The funnel is widest at the top and narrows fastest at the habit-formation stage because the product has no opinion about what you should use it for.</p>
+<h2>The one feature I would kill</h2>
+<p><strong>Custom GPTs (the GPT Store)</strong></p>
+<p>The GPT Store is OpenAI's attempt to build a platform play: let creators build specialized versions of ChatGPT, distribute them through a marketplace, and earn revenue share. It's hurting the product in three ways:</p>
+<ol>
+<li>
+<p><strong>It fragments the user experience.</strong> A new user who discovers a custom GPT has a worse first experience than using base ChatGPT, because most custom GPTs are poorly built wrappers with bad system prompts. The median GPT in the store adds negative value.</p>
+</li>
+<li>
+<p><strong>It dilutes product focus.</strong> Engineering and design resources spent on GPT creation tools, the store's discovery UI, the revenue-share infrastructure, and creator tooling are resources not spent on making the core chat experience sticky. The platform bet is premature when the core product hasn't solved retention.</p>
+</li>
+<li>
+<p><strong>It creates a lemons problem.</strong> Without quality control, the store fills with low-effort GPTs that erode trust in the concept. Users who try two bad GPTs stop browsing the store entirely.</p>
+</li>
+</ol>
+<p><strong>What data would make me keep it:</strong> If GPT Store users have W4 retention 2x higher than non-store users (controlling for power-user bias), the store is driving habit formation and I'm wrong. If &gt;10% of new users discover ChatGPT through a shared custom GPT link and activate at a higher rate than organic sign-ups, the store is a genuine acquisition channel.</p>
+<h2>The one feature I would build</h2>
+<p><strong>Workflow triggers: proactive nudges tied to the user's actual tools</strong></p>
+<p><strong>The user problem:</strong> People forget ChatGPT exists between sessions. The product sits in a browser tab and waits. There's no integration into the moments where AI would actually help.</p>
+<p><strong>The solution:</strong> Deep integrations into calendar, email, and browser that create natural triggers. Not a full agent that acts on your behalf, but a notification layer: "You have a meeting with [person] in 30 minutes — want a briefing on the last three emails from them?" or "You just copied a block of text — want to clean it up?" or "You bookmarked five articles on [topic] this week — want a synthesis?"</p>
+<p><strong>Target metric:</strong> W1 retention. The hypothesis is that users who receive 3+ contextual triggers per week have 2x the W1 retention of users who rely on self-initiated sessions.</p>
+<p><strong>What would have to be true:</strong></p>
+<ul>
+<li>Users grant the necessary permissions (calendar, email) at a rate above 30% when prompted during onboarding</li>
+<li>The trigger suggestions are relevant at least 60% of the time (below that, users disable notifications)</li>
+<li>The triggers lead to completed sessions, not just opened-and-abandoned tabs</li>
+<li>Privacy concerns don't create a backlash that outweighs the retention benefit</li>
+</ul>
+<h2>What data would change my mind</h2>
+<ol>
+<li>
+<p><strong>If ChatGPT's W4 retention among free users is above 40%.</strong> That would mean the empty-prompt-box problem is less severe than hypothesized, and the product's retention is actually healthy for a general-purpose tool. The feature recommendations would shift from "create triggers" to "optimize conversion."</p>
+</li>
+<li>
+<p><strong>If users who create or regularly use custom GPTs retain at 3x the base rate, even after controlling for overall engagement level.</strong> That would mean the GPT Store is the retention solution, not the problem, and the right move is to invest more in store quality rather than kill it.</p>
+</li>
+<li>
+<p><strong>If the average ChatGPT session starts from the ChatGPT app/site directly (not from a workflow integration or link) for retained users.</strong> That would mean habitual users have already built their own mental triggers, and the product doesn't need to create them artificially.</p>
+</li>
+</ol>
+</main>
+<div class="wrap"><div class="foot"><span>Atif Osmani &middot; independent work, not affiliated with any employer</span><a href="../">Back to teardowns</a></div></div>
+</body>
+</html>
