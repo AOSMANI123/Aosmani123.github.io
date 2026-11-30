@@ -25,8 +25,14 @@ This repo is my personal site and the projects on it.
 ### Product judgment
 | Project | What it is |
 |---|---|
-| [AI product teardowns](https://aosmani123.github.io/projects/ai-teardowns/) | ChatGPT, Copilot, Notion AI, Midjourney, Grammarly: metrics tree, funnel, a feature to kill, a feature to build, what data would change my mind. |
+| [AI product teardowns](https://aosmani123.github.io/projects/ai-teardowns/) | ChatGPT, Copilot, Notion AI, Midjourney, Grammarly and the AI scribe [Abridge](https://aosmani123.github.io/projects/ai-teardowns/abridge/): metrics tree, funnel, a feature to kill, a feature to build, what data would change my mind. |
 | [Sign-up lists for WhatsApp Communities](https://aosmani123.github.io/projects/whatsapp-signups/) | A teardown of how Communities handles events, three options, a spec and a metrics plan. |
+
+### Writing
+| Piece | What it is |
+|---|---|
+| [A guess is worse than a blank](https://aosmani123.github.io/writing/a-guess-is-worse-than-a-blank/) | What testing an AI briefing drafter taught me about reading eval metrics. |
+| [Agents people trust start with one rule](https://aosmani123.github.io/writing/agents-people-trust/) | Why "the human is always the final sender" came before any agent design. |
 
 Anything that hasn't been tested with users or run against a real model is labeled that way.
 
@@ -54,8 +60,9 @@ projects/
   coverage-gap/                coverage gap detector for news briefs
   writing-critic/              executive writing scorer: CLI + web demo
   # product judgment
-  ai-teardowns/                five AI product teardowns
+  ai-teardowns/                six AI product teardowns, one page each
   whatsapp-signups/            teardown + spec
+writing/                       short posts built from the projects
 ```
 
 ## Contact
