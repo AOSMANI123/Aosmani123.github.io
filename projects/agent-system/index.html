@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seven-Agent System | Atif Osmani</title>
-<meta name="description" content="How I designed a seven-agent system to manage 200+ executive engagement items across intake, triage, briefing production and knowledge retrieval. Case study by Atif Osmani.">
+<meta name="description" content="How I designed a seven-agent system to support executive engagements across intake, triage, briefing production and knowledge retrieval. Case study by Atif Osmani.">
 <link rel="canonical" href="https://aosmani123.github.io/projects/agent-system/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#1D2340">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Atif Osmani">
 <meta property="og:title" content="Seven-Agent System">
-<meta property="og:description" content="How I designed a seven-agent system to manage 200+ executive engagement items across intake, triage, briefing production and knowledge retrieval. Case study by Atif Osmani.">
+<meta property="og:description" content="How I designed a seven-agent system to support executive engagements across intake, triage, briefing production and knowledge retrieval. Case study by Atif Osmani.">
 <meta property="og:url" content="https://aosmani123.github.io/projects/agent-system/">
 <meta property="og:image" content="https://aosmani123.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -30,8 +30,8 @@
     <header class="head">
       <span class="label">Architecture · Shipped</span>
       <h1>Seven-agent system for executive engagement operations</h1>
-      <p>I designed and deployed a multi-agent orchestration system that manages 200+ executive engagement items — from intake through triage, briefing production and knowledge retrieval — with a human in the loop at every decision point.</p>
-      <div class="meta"><span>Built <b>2026 · Amazon</b></span><span>Role <b>Communications Specialist</b></span><span>Stack <b>Multi-agent orchestration</b></span><span>Impact <b>200+ items managed</b></span></div>
+      <p>I built seven agents to organize invitations, recommend priorities and draft briefings. The team makes the final decisions.</p>
+      <div class="meta"><span>Built <b>2026 · Amazon</b></span><span>Role <b>Communications Specialist</b></span><span>Stack <b>Multi-agent orchestration</b></span><span>Review <b>Human-led</b></span></div>
     </header>
   </div>
 </div>
@@ -55,7 +55,7 @@
       <tr><td>No structured knowledge base across engagements</td><td>Institutional memory lived in individuals' heads and scattered files</td></tr>
     </tbody>
   </table></div>
-  <p>The volume alone — 200+ items — made manual processing unsustainable. But the real problem wasn't volume. It was that every engagement touched multiple steps (intake, scoring, scheduling, briefing, evaluation), and those steps were handled by different people with no shared system connecting them.</p>
+  <p>Each invitation passed through several hands, from intake and prioritization to scheduling and briefing. The team needed a shared record of each decision.</p>
 
   <h2>The architecture</h2>
   <p>Seven agents, each with a single responsibility, coordinated by an orchestrator. The diagram below shows how work flows through the system.</p>
@@ -155,19 +155,19 @@
   <div class="table-wrap"><table>
     <thead><tr><th>Measure</th><th>Result</th></tr></thead>
     <tbody>
-      <tr><td>Engagement items managed</td><td class="num"><b>200+</b></td></tr>
-      <tr><td>Briefing assembly time</td><td class="num"><b>~60% reduction</b></td></tr>
+      <tr><td>Time to first deployment</td><td class="num"><b>Within eight weeks</b></td></tr>
+      <tr><td>Briefing review</td><td class="num"><b>Sources and gaps flagged for editors</b></td></tr>
       <tr><td>Coverage evaluation metric</td><td class="num"><b>Established for the first time</b></td></tr>
       <tr><td>Auto-sent communications</td><td class="num"><b>Zero</b></td></tr>
     </tbody>
   </table></div>
-  <p>The last line is the one I care about most. A system that handles 200+ items and sends nothing on its own is doing its job: it makes humans faster without taking their judgment away.</p>
+  <p>The agents prepare drafts. A person checks the sources and decides what to send.</p>
 
   <h2>What carried forward from Microsoft</h2>
   <p>This system is the direct successor of the <a href="../engagement-automation/">AI-powered engagement automation</a> I built for a senior executive's office at Microsoft. That earlier system proved the core pattern: AI handles reading, extraction and drafting; a shared list is the single source of truth; a human makes every final call.</p>
   <p>What changed at scale:</p>
   <ul>
-    <li><b>One pipeline became seven agents.</b> The Microsoft system was three sequential workflows. At 200+ items, I decomposed it into specialized agents that could run in parallel</li>
+    <li><b>One pipeline became seven agents.</b> The Microsoft system was three sequential workflows. For this project, I split the work among specialized agents that could run in parallel</li>
     <li><b>Briefing production got its own evaluation loop.</b> The Coverage Evaluator didn't exist in the Microsoft system — it was built because the failure mode I worried about most (a drafter that invents what it wasn't given) needed a systematic check</li>
     <li><b>Knowledge retrieval became a shared service.</b> Instead of each step pulling its own context, one agent maintains the reference corpus and serves every other agent that needs background</li>
     <li><b>The orchestrator replaced manual sequencing.</b> Routing, retries and failure handling moved from people monitoring queues to an agent that tracks state</li>
